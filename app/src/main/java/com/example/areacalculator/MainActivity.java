@@ -16,7 +16,7 @@ import java.util.Locale;
 public class MainActivity extends AppCompatActivity {
 
     private static final String[] SHAPES = {
-            "Коло"
+            "Коло", "Квадрат"
     };
 
     private Spinner spinnerShape;
@@ -61,6 +61,9 @@ public class MainActivity extends AppCompatActivity {
             case 0: // коло
                 editFirst.setHint("Радіус");
                 break;
+            case 1: // квадрат
+                editFirst.setHint("Сторона");
+                break;
         }
     }
 
@@ -80,6 +83,9 @@ public class MainActivity extends AppCompatActivity {
 
         double area;
         switch (shape) {
+            case 1:
+                area = AreaCalculator.square(first);
+                break;
             default:
                 area = AreaCalculator.circle(first);
                 break;
