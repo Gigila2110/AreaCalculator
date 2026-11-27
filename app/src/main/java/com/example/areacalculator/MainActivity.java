@@ -16,11 +16,14 @@ import java.util.Locale;
 public class MainActivity extends AppCompatActivity {
 
     private static final String[] SHAPES = {
-            "Коло", "Квадрат"
+            "Коло", "Квадрат", "Прямокутник"
     };
 
     private Spinner spinnerShape;
     private EditText editFirst;
+
+    private EditText editSecond;
+
     private Button buttonCalculate;
     private TextView textResult;
 
@@ -31,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
 
         spinnerShape = findViewById(R.id.spinnerShape);
         editFirst = findViewById(R.id.editFirst);
+        editSecond = findViewById(R.id.editSecond);
         buttonCalculate = findViewById(R.id.buttonCalculate);
         textResult = findViewById(R.id.textResult);
 
@@ -56,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
     private void updateInputs(int shape) {
         textResult.setText("");
         editFirst.setText("");
+        editSecond.setText("");
 
         switch (shape) {
             case 0: // коло
@@ -64,19 +69,27 @@ public class MainActivity extends AppCompatActivity {
             case 1: // квадрат
                 editFirst.setHint("Сторона");
                 break;
+            case 2: // прямокутник
+                editFirst.setHint("Ширина");
+                editSecond.setHint("Висота");
+                break;
         }
     }
 
     private void calculate() {
         int shape = spinnerShape.getSelectedItemPosition();
+        boolean needSecond = shape >= 2;
 
         Double first = parse(editFirst);
+        Double second;
+        if (needSecond) second = parse(editSecond);
+        else second = Double.valueOf(0);
 
-        if (first == null) {
+        if (first == null || second == null) {
             textResult.setText("Введіть коректне число");
             return;
         }
-        if (first <= 0) {
+        if (first <= 0 || needSecond && second <= 0) {
             textResult.setText("Значення має бути більшим за нуль");
             return;
         }
@@ -84,6 +97,9 @@ public class MainActivity extends AppCompatActivity {
         double area;
         switch (shape) {
             case 1:
+                area = AreaCalculator.rectangle(first, second);
+                break;
+            case 2:
                 area = AreaCalculator.square(first);
                 break;
             default:
