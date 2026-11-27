@@ -65,13 +65,16 @@ public class MainActivity extends AppCompatActivity {
         switch (shape) {
             case 0: // коло
                 editFirst.setHint("Радіус");
+                editSecond.setVisibility(View.GONE);
                 break;
             case 1: // квадрат
                 editFirst.setHint("Сторона");
+                editSecond.setVisibility(View.GONE);
                 break;
             case 2: // прямокутник
                 editFirst.setHint("Ширина");
                 editSecond.setHint("Висота");
+                editSecond.setVisibility(View.VISIBLE);
                 break;
         }
     }
