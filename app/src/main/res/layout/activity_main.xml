@@ -27,6 +27,15 @@
         android:importantForAutofill="no"
         android:inputType="numberDecimal" />
 
+    <EditText
+        android:id="@+id/editSecond"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Висота"
+        android:importantForAutofill="no"
+        android:inputType="numberDecimal"
+        android:visibility="gone" />
+
     <Button
         android:id="@+id/buttonCalculate"
         android:layout_width="match_parent"
