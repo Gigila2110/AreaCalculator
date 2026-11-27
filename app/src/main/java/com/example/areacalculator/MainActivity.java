@@ -99,10 +99,10 @@ public class MainActivity extends AppCompatActivity {
 
         double area;
         switch (shape) {
-            case 1:
+            case 2:
                 area = AreaCalculator.rectangle(first, second);
                 break;
-            case 2:
+            case 1:
                 area = AreaCalculator.square(first);
                 break;
             default:
