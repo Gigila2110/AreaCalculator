@@ -16,7 +16,7 @@ import java.util.Locale;
 public class MainActivity extends AppCompatActivity {
 
     private static final String[] SHAPES = {
-            "Коло", "Квадрат", "Прямокутник"
+            "Коло", "Квадрат", "Прямокутник", "Трикутник"
     };
 
     private Spinner spinnerShape;
@@ -76,6 +76,10 @@ public class MainActivity extends AppCompatActivity {
                 editSecond.setHint("Висота");
                 editSecond.setVisibility(View.VISIBLE);
                 break;
+            case 3: //трикутник
+                editFirst.setHint("Основа");
+                editSecond.setHint("Висота");
+                editSecond.setVisibility(View.VISIBLE);
         }
     }
 
@@ -99,6 +103,9 @@ public class MainActivity extends AppCompatActivity {
 
         double area;
         switch (shape) {
+            case 3:
+                area = AreaCalculator.triangle(first, second);
+                break;
             case 2:
                 area = AreaCalculator.rectangle(first, second);
                 break;

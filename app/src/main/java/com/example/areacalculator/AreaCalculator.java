@@ -15,4 +15,7 @@ public final class AreaCalculator {
     public static double rectangle(double width, double height) {
         return width * height;
     }
+    public static double triangle(double base, double height) {
+        return 0.5 * base * height;
+    }
 }
